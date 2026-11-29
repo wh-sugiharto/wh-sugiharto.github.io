@@ -6,6 +6,7 @@ Catatan ini mendokumentasikan setiap perubahan, keputusan arsitektur, dan perkem
 - Mengganti 4 data contoh pada `data/theses.json` dengan 1 entri skripsi riil terkurasi: Anan Maulana (`202251086`, `2026`), berjudul *Implementation of Letter Archive and Classification System Using Optical Character Recognition (OCR) (Case Study: MTs Al-Ikhlas, Sukobubuk, Pati)* dengan atribut `repoVisibility: "private"`.
 - Memperbarui `js/theses.js` dan `js/home.js` agar menampilkan lencana `Private Repository (Access on Request)` ketika `repoVisibility` bernilai `private` (tanpa tautan 404 ke repo private), tetap mendukung tombol GitHub untuk repo publik, serta menambahkan pencarian berdasarkan NIM (`studentId`) di `js/theses.js`.
 - Menyesuaikan teks pengantar pada `theses.html` dan `index.html` agar akurat mencerminkan dokumentasi dan repositori terkurasi.
+- Menyematkan tautan langsung `repoUrl` (`https://github.com/wh-sugiharto/skripsi-2026-202251086-anan-maulana`) pada `data/theses.json` serta memperbarui `js/theses.js` dan `js/home.js` agar menampilkan tombol tautan `Student Repository (Private)` ketika `repoUrl` tersedia.
 
 ## [2026-11-18] - Pembaruan Header Google Scholar & Metrik CV (`cv.html`)
 - Menambahkan tautan profil `Google Scholar` (`51KWllsAAAAJ`), memperbarui label badge menjadi `Scopus Journal Articles: 17`, serta menambahkan badge `Google h-index: 7` pada bagian header `cv.html`.

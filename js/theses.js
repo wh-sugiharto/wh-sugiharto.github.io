@@ -77,14 +77,18 @@ function renderTheses(theses) {
 
       // Tombol tautan atau lencana status repositori mahasiswa
       const isPrivateRepo = (thesis.repoVisibility || "").toLowerCase() === "private";
-      const repoButton = isPrivateRepo
-        ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle py-2 px-2 fw-normal">
-             <i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)
-           </span>`
-        : thesis.repoUrl
-          ? `<a href="${escapeHtml(thesis.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark">
+      const repoButton = thesis.repoUrl
+        ? isPrivateRepo
+          ? `<a href="${escapeHtml(thesis.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary" title="Private GitHub repository">
+               <i class="bi bi-lock-fill me-1"></i> Student Repository (Private)
+             </a>`
+          : `<a href="${escapeHtml(thesis.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark">
                <i class="bi bi-github me-1"></i> Student Repository
              </a>`
+        : isPrivateRepo
+          ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle py-2 px-2 fw-normal">
+               <i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)
+             </span>`
           : "";
 
       // Tombol live demo atau artefak jika tersedia

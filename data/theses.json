@@ -8,7 +8,7 @@
     "status": "Completed",
     "abstract": "Development of a web-based letter archiving and classification system for MTs Al-Ikhlas Sukobubuk, Pati using Tesseract Optical Character Recognition (OCR), TF-IDF text representation, and Random Forest classification built with native PHP and MySQL. The system categorizes administrative letters into five classes (IPM, SKL, Headmaster's Decree, Incoming Letter, and SPPD), reaching 93.10% accuracy and 92.67% F1-score in confusion matrix evaluation.",
     "repoVisibility": "private",
-    "repoUrl": "",
+    "repoUrl": "https://github.com/wh-sugiharto/skripsi-2026-202251086-anan-maulana",
     "demoUrl": "",
     "topics": [
       "Optical Character Recognition",

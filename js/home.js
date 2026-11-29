@@ -107,12 +107,14 @@ async function loadRecentTheses() {
 
     container.innerHTML = recent
       .map((t) => {
-        // Menentukan tampilan lencana repositori private atau tombol GitHub publik
+        // Menentukan tampilan tautan repositori private, publik, atau lencana tanpa tautan
         const isPrivateRepo = (t.repoVisibility || "").toLowerCase() === "private";
-        const repoAction = isPrivateRepo
-          ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fw-normal"><i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)</span>`
-          : t.repoUrl
-            ? `<a href="${escapeHtml(t.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark py-0 px-2 small"><i class="bi bi-github"></i> Student Repository</a>`
+        const repoAction = t.repoUrl
+          ? isPrivateRepo
+            ? `<a href="${escapeHtml(t.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary py-0 px-2 small" title="Private GitHub repository"><i class="bi bi-lock-fill me-1"></i> Student Repository (Private)</a>`
+            : `<a href="${escapeHtml(t.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark py-0 px-2 small"><i class="bi bi-github"></i> Student Repository</a>`
+          : isPrivateRepo
+            ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fw-normal"><i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)</span>`
             : "";
 
         return `
