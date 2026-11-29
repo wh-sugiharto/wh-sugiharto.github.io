@@ -1,50 +1,21 @@
 [
   {
-    "id": "th-2024-01",
-    "studentName": "Rizki Pratama",
-    "studentId": "202051012",
-    "title": "IoT-Based Multi-Parameter Water Quality Monitoring System Using LoRa Telemetry",
-    "year": 2024,
+    "id": "th-2026-01",
+    "studentName": "Anan Maulana",
+    "studentId": "202251086",
+    "title": "Implementation of Letter Archive and Classification System Using Optical Character Recognition (OCR) (Case Study: MTs Al-Ikhlas, Sukobubuk, Pati)",
+    "year": 2026,
     "status": "Completed",
-    "abstract": "Design and field implementation of an energy efficient long range wireless telemetry station measuring water pH, TDS, and turbidity in agricultural irrigation canals.",
-    "repoUrl": "https://github.com/wh-sugiharto/thesis-lora-water-quality",
-    "demoUrl": "https://water-telemetry.example.org",
-    "topics": ["Internet of Things", "LoRa", "Water Quality", "Embedded Systems"]
-  },
-  {
-    "id": "th-2024-02",
-    "studentName": "Anisa Rahmawati",
-    "studentId": "202051045",
-    "title": "Real-Time Air Quality and Carbon Monoxide Telemetry Using Edge Filtering",
-    "year": 2024,
-    "status": "Completed",
-    "abstract": "Development of a compact sensor node capable of real time air particulate and carbon monoxide estimation with moving average calibration running locally on microcontroller firmware.",
-    "repoUrl": "https://github.com/wh-sugiharto/thesis-air-quality-node",
+    "abstract": "Development of a web-based letter archiving and classification system for MTs Al-Ikhlas Sukobubuk, Pati using Tesseract Optical Character Recognition (OCR), TF-IDF text representation, and Random Forest classification built with native PHP and MySQL. The system categorizes administrative letters into five classes (IPM, SKL, Headmaster's Decree, Incoming Letter, and SPPD), reaching 93.10% accuracy and 92.67% F1-score in confusion matrix evaluation.",
+    "repoVisibility": "private",
+    "repoUrl": "",
     "demoUrl": "",
-    "topics": ["Environmental Sensors", "Edge Computing", "Microcontrollers"]
-  },
-  {
-    "id": "th-2024-03",
-    "studentName": "Dimas Setiawan",
-    "studentId": "202051078",
-    "title": "Web-Based Spatial Dashboard for River Water Quality Index Visualization",
-    "year": 2024,
-    "status": "Completed",
-    "abstract": "Interactive geographic information system displaying historical and real time river quality indices derived from decentralized telemetry nodes across the Kudus river basin.",
-    "repoUrl": "https://github.com/wh-sugiharto/thesis-river-wqi-dashboard",
-    "demoUrl": "https://river-wqi.example.org",
-    "topics": ["Web Development", "GIS", "Data Visualization", "IoT"]
-  },
-  {
-    "id": "th-2025-01",
-    "studentName": "Farhan Maulana",
-    "studentId": "202151023",
-    "title": "Machine Learning-Based Short-Term Anomaly Detection for Hydroponic Nutrient Sensors",
-    "year": 2025,
-    "status": "In Progress",
-    "abstract": "Investigating lightweight anomaly detection models (Isolation Forest and Autoencoders) to flag drifting pH and electrical conductivity sensor readings in closed loop hydroponic systems.",
-    "repoUrl": "https://github.com/wh-sugiharto/thesis-hydroponic-anomaly-ml",
-    "demoUrl": "",
-    "topics": ["Machine Learning", "Hydroponics", "Anomaly Detection"]
+    "topics": [
+      "Optical Character Recognition",
+      "Random Forest",
+      "TF-IDF",
+      "Letter Classification",
+      "Digital Archive"
+    ]
   }
 ]

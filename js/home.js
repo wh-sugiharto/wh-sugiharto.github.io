@@ -106,7 +106,16 @@ async function loadRecentTheses() {
     }
 
     container.innerHTML = recent
-      .map((t) => `
+      .map((t) => {
+        // Menentukan tampilan lencana repositori private atau tombol GitHub publik
+        const isPrivateRepo = (t.repoVisibility || "").toLowerCase() === "private";
+        const repoAction = isPrivateRepo
+          ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle fw-normal"><i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)</span>`
+          : t.repoUrl
+            ? `<a href="${escapeHtml(t.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark py-0 px-2 small"><i class="bi bi-github"></i> Student Repository</a>`
+            : "";
+
+        return `
         <div class="card item-card mb-2">
           <div class="card-body p-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -114,10 +123,11 @@ async function loadRecentTheses() {
               <span class="badge ${t.status === "Completed" ? "bg-success-subtle text-success border border-success-subtle" : "bg-warning-subtle text-warning-emphasis border border-warning-subtle"} small">${escapeHtml(t.status)}</span>
             </div>
             <h6 class="fw-bold text-dark mb-1">${escapeHtml(t.title)}</h6>
-            ${t.repoUrl ? `<a href="${escapeHtml(t.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark py-0 px-2 small"><i class="bi bi-github"></i> Student Repository</a>` : ""}
+            ${repoAction}
           </div>
         </div>
-      `)
+      `;
+      })
       .join("");
   } catch (err) {
     console.error("Failed to load recent theses:", err);

@@ -75,16 +75,21 @@ function renderTheses(theses) {
         ? `<span class="badge bg-success-subtle text-success border border-success-subtle">Completed</span>`
         : `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">In Progress</span>`;
 
-      // Tombol tautan repositori mahasiswa
-      const repoButton = thesis.repoUrl
-        ? `<a href="${escapeHtml(thesis.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark">
-             <i class="bi bi-github me-1"></i> Student Repository
-           </a>`
-        : "";
+      // Tombol tautan atau lencana status repositori mahasiswa
+      const isPrivateRepo = (thesis.repoVisibility || "").toLowerCase() === "private";
+      const repoButton = isPrivateRepo
+        ? `<span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle py-2 px-2 fw-normal">
+             <i class="bi bi-lock-fill me-1"></i> Private Repository (Access on Request)
+           </span>`
+        : thesis.repoUrl
+          ? `<a href="${escapeHtml(thesis.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark">
+               <i class="bi bi-github me-1"></i> Student Repository
+             </a>`
+          : "";
 
       // Tombol live demo atau artefak jika tersedia
       const demoButton = thesis.demoUrl
-        ? `<a href="${escapeHtml(thesis.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary ms-2">
+        ? `<a href="${escapeHtml(thesis.demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
              <i class="bi bi-box-arrow-up-right me-1"></i> Live Demo
            </a>`
         : "";
@@ -105,7 +110,7 @@ function renderTheses(theses) {
             </div>
             <p class="card-text text-secondary small mb-3">${escapeHtml(thesis.abstract)}</p>
             <div class="mb-3">${topicsHtml}</div>
-            <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center flex-wrap gap-2">
               ${repoButton}
               ${demoButton}
             </div>
@@ -133,6 +138,7 @@ function setupThesesFilters() {
       const matchQuery =
         thesis.title.toLowerCase().includes(query) ||
         thesis.studentName.toLowerCase().includes(query) ||
+        (thesis.studentId && String(thesis.studentId).toLowerCase().includes(query)) ||
         (thesis.abstract && thesis.abstract.toLowerCase().includes(query)) ||
         (thesis.topics || []).some((topic) => topic.toLowerCase().includes(query));
 
